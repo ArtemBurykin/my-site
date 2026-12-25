@@ -19,6 +19,14 @@
     <section class="content">
 
     <h1 class="content__header">My cases</h1>
-        {% include 'common/parts/posts.html.twig' with {'posts': posts, 'postUrl': 'app_case_page'} %}
+        {% include 'site/cases_page/parts/filter.html.twig' with {'form': filterForm} only %}
+        {% include 'site/cases_page/parts/cases.html.twig' with {'cases': cases} only %}
+
+        {% include 'common/parts/pagination.html.twig' with {
+            'page': page,
+            'pagination': pagination,
+            'baseUrl': path('app_cases_page'),
+            'queryParams': app.request.query.all
+        } %}
     </section>
 {% endblock %}

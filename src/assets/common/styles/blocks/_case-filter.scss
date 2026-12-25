@@ -1,0 +1,119 @@
+@import '../variables';
+
+.case-filter {
+  @include plain-text;
+
+  &__dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  &__field {
+    @include mobile {
+      width: 100%;
+    }
+  }
+
+  &__label {
+    display: block;
+    padding: 0;
+    margin-bottom: 5px;
+  }
+
+  &__input {
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid $separator-color;
+    border-radius: $border-radius;
+    background-color: $separator-color;
+    color: $font-color;
+    font-family: $font-family;
+    font-size: $font-size-text;
+    font-weight: 300;
+
+    @include mobile {
+      width: 100%;
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+    border: none;
+  }
+
+  &__tag {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  // hidden visually, but still focusable and available to screen readers
+  &__tag-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &__tag-chip {
+    display: block;
+    padding: 3px 14px;
+    border: 1px solid transparent;
+    border-radius: $border-radius;
+    background-color: $separator-color;
+    color: $font-color;
+    font-size: $small-font-size;
+    line-height: $line-height-base;
+    transition: $transition;
+  }
+
+  @media (hover: hover) {
+    &__tag:hover &__tag-chip {
+      border-color: $primary-color;
+    }
+  }
+
+  &__tag-input:checked + &__tag-chip {
+    background-color: $primary-color;
+    color: $invert-font-color;
+
+    // backgrounds are overridden in the high contrast mode
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+
+  &__tag-input:focus-visible + &__tag-chip {
+    outline: 2px solid $primary-color;
+    outline-offset: 2px;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  &__submit {
+    border: none;
+  }
+
+  &__reset {
+    color: $font-color;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}

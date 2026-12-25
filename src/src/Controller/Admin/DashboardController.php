@@ -27,5 +27,7 @@ class DashboardController extends AbstractDashboardController
     {
         yield MenuItem::linkTo(CategoryCrudController::class, 'Blog categories', 'fas fa-list');
         yield MenuItem::linkTo(PostCrudController::class, 'Blog posts', 'fas fa-list');
+        yield MenuItem::linkTo(CaseTagCrudController::class, 'Case tags', 'fas fa-list');
+        yield MenuItem::linkTo(CaseItemCrudController::class, 'Cases', 'fas fa-list');
     }
 }

@@ -1,0 +1,15 @@
+{% for case in cases %}
+    <article class="case-item">
+        <p class="case-item__date">{{ case.date|date('d.m.Y') }}</p>
+        <p class="case-item__description">{{ case.description|nl2br }}</p>
+        {% if case.tags is not empty %}
+            <ul class="case-item__tags">
+                {% for tag in case.tags %}
+                    <li class="case-item__tag">{{ tag.title }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </article>
+{% else %}
+    <p class="content__simple-text">No cases found.</p>
+{% endfor %}

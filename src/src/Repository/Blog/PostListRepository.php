@@ -19,23 +19,6 @@ class PostListRepository
     /**
      * @return PostListItem[]
      */
-    public function findByCategory(string $categorySlug): array
-    {
-        $qb = $this->createBaseQueryBuilder();
-
-        $qb
-            ->where('c.seoUrl = :slug')
-            ->leftJoin('p.category', 'c')
-            ->setParameter('slug', $categorySlug);
-
-        $data = $qb->getQuery()->getResult();
-
-        return $this->toPostListItems($data);
-    }
-
-    /**
-     * @return PostListItem[]
-     */
     public function findExcludingCategoryOnPage(string $categoryToExcludeSlug, int $page): array
     {
         $qb = $this->createBaseQueryBuilder();

@@ -1,0 +1,30 @@
+{{ form_start(form, {'action': path('app_cases_page'), 'attr': {'class': 'case-filter'}}) }}
+    {{ form_errors(form) }}
+    <div class="case-filter__dates">
+        {% for field in [form.dateFrom, form.dateTo] %}
+            <div class="case-filter__field">
+                {{ form_label(field, null, {'label_attr': {'class': 'case-filter__label'}}) }}
+                {{ form_widget(field, {'attr': {'class': 'case-filter__input'}}) }}
+                {{ form_errors(field) }}
+            </div>
+        {% endfor %}
+    </div>
+    {% if form.tags|length > 0 %}
+        <fieldset class="case-filter__tags">
+            <legend class="case-filter__label">{{ form.tags.vars.label }}</legend>
+            {% for tag in form.tags %}
+                <label class="case-filter__tag">
+                    {{ form_widget(tag, {'attr': {'class': 'case-filter__tag-input'}}) }}
+                    <span class="case-filter__tag-chip">{{ tag.vars.label }}</span>
+                </label>
+            {% endfor %}
+            {{ form_errors(form.tags) }}
+        </fieldset>
+    {% else %}
+        {% do form.tags.setRendered %}
+    {% endif %}
+    <div class="case-filter__actions">
+        <button type="submit" class="btn btn--small case-filter__submit">Apply</button>
+        <a href="{{ path('app_cases_page') }}" class="case-filter__reset">Reset</a>
+    </div>
+{{ form_end(form) }}

@@ -1,0 +1,48 @@
+@import '../variables';
+
+.case-item {
+  margin: 30px 0 0;
+
+  @include mobile {
+    text-align: center;
+  }
+
+  &__date {
+    font-family: $font-family;
+    font-size: $small-font-size;
+    line-height: $small-font-line-height;
+    font-weight: 300;
+    color: $font-color;
+    margin: 0 0 10px;
+  }
+
+  &__description {
+    @include plain-text;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+
+    @include mobile {
+      justify-content: center;
+    }
+  }
+
+  &__tag {
+    padding: 0 10px;
+    border-radius: $border-radius;
+    background-color: $separator-color;
+    font-family: $font-family;
+    font-size: $small-font-size;
+    line-height: $line-height-base;
+    font-weight: 300;
+    color: $font-color;
+  }
+}

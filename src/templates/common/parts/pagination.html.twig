@@ -1,9 +1,9 @@
 <section class="pagination">
     {% if pagination.prevPage is not null %}
-        <a class="pagination__btn" href="{{ baseUrl }}?page={{ pagination.prevPage }}"><< Prev</a>
+        <a class="pagination__btn" href="{{ baseUrl }}?{{ queryParams|default({})|merge({'page': pagination.prevPage})|url_encode }}"><< Prev</a>
     {% endif %}
     <div class="pagination__count">{{ page }} from {{ pagination.totalPages }}</div>
     {% if pagination.nextPage is not null %}
-        <a class="pagination__btn" href="{{ baseUrl }}?page={{ pagination.nextPage }}">Next >></a>
+        <a class="pagination__btn" href="{{ baseUrl }}?{{ queryParams|default({})|merge({'page': pagination.nextPage})|url_encode }}">Next >></a>
     {% endif %}
 </section>
