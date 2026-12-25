@@ -22,11 +22,13 @@
         {% include 'site/cases_page/parts/filter.html.twig' with {'form': filterForm} only %}
         {% include 'site/cases_page/parts/cases.html.twig' with {'cases': cases} only %}
 
-        {% include 'common/parts/pagination.html.twig' with {
-            'page': page,
-            'pagination': pagination,
-            'baseUrl': path('app_cases_page'),
-            'queryParams': app.request.query.all
-        } %}
+        {% if cases is not empty %}
+            {% include 'common/parts/pagination.html.twig' with {
+                'page': page,
+                'pagination': pagination,
+                'baseUrl': path('app_cases_page'),
+                'queryParams': app.request.query.all
+            } %}
+        {% endif %}
     </section>
 {% endblock %}

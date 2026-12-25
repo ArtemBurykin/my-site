@@ -125,6 +125,7 @@ class CasesPageControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertCount(0, $crawler->filter('.case-item'));
         $this->assertStringContainsString('No cases found.', $crawler->text());
+        $this->assertCount(0, $crawler->filter('.pagination'));
     }
 
     public function testInvalidDate()

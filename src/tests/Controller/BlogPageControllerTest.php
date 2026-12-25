@@ -80,4 +80,15 @@ class BlogPageControllerTest extends WebTestCase
 
         $this->assertStringContainsString('1 from 2', $crawler->text());
     }
+
+    public function testNothingFound()
+    {
+        $client = static::createClient();
+
+        $crawler = $client->request(Request::METHOD_GET, '/blog');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertCount(0, $crawler->filter('.blog-item'));
+        $this->assertCount(0, $crawler->filter('.pagination'));
+    }
 }

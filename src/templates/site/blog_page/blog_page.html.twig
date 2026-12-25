@@ -21,10 +21,12 @@
     <h1 class="content__header">Blog</h1>
         {% include 'common/parts/posts.html.twig' with {'posts': posts, 'postUrl': 'app_post_page'} %}
 
-    {% include 'common/parts/pagination.html.twig' with {
-        'page': page,
-        'pagination': pagination,
-        'baseUrl': path('app_blog_page')
-    } %}
+        {% if posts is not empty %}
+            {% include 'common/parts/pagination.html.twig' with {
+                'page': page,
+                'pagination': pagination,
+                'baseUrl': path('app_blog_page')
+            } %}
+        {% endif %}
     </section>
 {% endblock %}
