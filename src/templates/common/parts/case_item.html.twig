@@ -1,0 +1,17 @@
+<article class="case-item">
+    {% if withLink|default(false) %}
+        <h2 class="case-item__title">{{ case.title }}</h2>
+    {% endif %}
+    <p class="case-item__date">{{ case.date|date('d.m.Y') }}</p>
+    <p class="case-item__description">{{ case.description|nl2br }}</p>
+    {% if case.tags is not empty %}
+        <ul class="case-item__tags">
+            {% for tag in case.tags %}
+                <li class="case-item__tag">{{ tag.title }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    {% if withLink|default(false) %}
+        <a href="{{ path('app_case_page', {'slug': case.slug}) }}" class="case-item__more">More</a>
+    {% endif %}
+</article>

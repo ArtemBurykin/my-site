@@ -7,6 +7,12 @@
     text-align: center;
   }
 
+  &__title {
+    @include h3;
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+  }
+
   &__date {
     font-family: $font-family;
     font-size: $small-font-size;
@@ -44,5 +50,15 @@
     line-height: $line-height-base;
     font-weight: 300;
     color: $font-color;
+  }
+
+  &__more {
+    @include plain-text;
+    display: inline-block;
+    margin-top: 10px;
+
+    &:hover {
+      text-decoration: none;
+    }
   }
 }

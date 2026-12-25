@@ -2,11 +2,11 @@
 
 {% block meta %}
     {% include 'common/parts/meta.html.twig' with {
-        'title': post.metaTitle,
-        'description': post.metaDescription,
-        'ogTitle': post.ogTitle,
-        'ogDescription': post.ogDescription,
-        'ogImage': host ~ '/uploads/post/' ~ post.ogImage
+        'title': case.title ~ ' | Artem Burykin',
+        'description': case.description|slice(0, 160),
+        'ogTitle': case.title ~ ' | Artem Burykin',
+        'ogDescription': case.description|slice(0, 160),
+        'ogImage': host ~ asset('build/images/og-cases.png')
     } %}
 {% endblock %}
 
@@ -15,19 +15,14 @@
     {{ encore_entry_link_tags('case-page') }}
 {% endblock %}
 
-{% block javascripts %}
-    {{ parent() }}
-    {{ encore_entry_script_tags('case-page') }}
-{% endblock %}
-
 {% block content %}
-    <article class="content">
-        <h1 class="content__header">{{ post.title }}</h1>
+    <section class="content">
+        <h1 class="content__header">{{ case.title }}</h1>
         <div class="breadcrumbs">
             <a href="{{ path('app_index_page') }}" class="breadcrumbs__item breadcrumbs__item--link">Home</a> /
             <a href="{{ path('app_cases_page') }}" class="breadcrumbs__item breadcrumbs__item--link">My cases</a> /
-            <span class="breadcrumbs__item">{{ post.title }}</span>
+            <span class="breadcrumbs__item">{{ case.title }}</span>
         </div>
-        <div>{{ editorjs_parse(post.content) | raw }}</div>
-    </article>
+        {% include 'common/parts/case_item.html.twig' with {'case': case} only %}
+    </section>
 {% endblock %}

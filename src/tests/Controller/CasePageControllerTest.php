@@ -2,9 +2,12 @@
 
 namespace App\Tests\Controller;
 
-use App\Entity\Blog\Post;
+use App\Entity\Portfolio\CaseItem;
+use App\Entity\Portfolio\CaseTag;
 use App\Tests\Traits\DependenciesTrait;
+use DateTimeImmutable;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -27,48 +30,35 @@ class CasePageControllerTest extends WebTestCase
 
         $em = $this->getEntityManager();
 
-        $post = new Post();
-        $post->setSeoUrl('post-1')
-            ->setTitle('post 1')
-            ->setMetaTitle('meta title')
-            ->setMetaDescription('meta description')
-            ->setOgTitle('og title')
-            ->setOgImage('og-image.webp')
-            ->setOgDescription('og description')
-            ->setDescription('post 1 desc')
-            ->setContent('[]');
-        $em->persist($post);
+        $php = (new CaseTag())->setTitle('PHP');
+        $js = (new CaseTag())->setTitle('JS');
+        $em->persist($php);
+        $em->persist($js);
+        $em->persist((new CaseItem())
+            ->setTitle('My case')
+            ->setSlug('my-case')
+            ->setDate(new DateTimeImmutable('2024-05-01'))
+            ->setDescription('case <b>text</b>')
+            ->addTag($php)
+            ->addTag($js));
+        $em->persist((new CaseItem())->setTitle('Other case')->setSlug('other-case')->setDescription('other text'));
 
         $em->flush();
         $em->clear();
 
-        $crawler = $client->request(Request::METHOD_GET, '/cases/post-1');
+        $crawler = $client->request(Request::METHOD_GET, '/cases/my-case');
 
         $this->assertResponseIsSuccessful();
-
-        $this->assertSame('post 1', $crawler->filter('h1')->text());
-
-        $this->assertEquals('meta title', $crawler->filter('title')->text());
-
-        $this->assertEquals(
-            'meta description',
-            $crawler->filter('meta[name="description"]')->attr('content')
+        $this->assertSame('My case', $crawler->filter('h1')->text());
+        $this->assertCount(0, $crawler->filter('.case-item__title'));
+        $this->assertSame('01.05.2024', $crawler->filter('.case-item__date')->text());
+        $this->assertSame('case <b>text</b>', $crawler->filter('.case-item__description')->text());
+        $this->assertEqualsCanonicalizing(
+            ['PHP', 'JS'],
+            $crawler->filter('.case-item__tag')->each(fn (Crawler $node) => $node->text())
         );
-
-        $this->assertEquals(
-            'og title',
-            $crawler->filter('meta[property="og:title"]')->attr('content')
-        );
-
-        $this->assertEquals(
-            'og description',
-            $crawler->filter('meta[property="og:description"]')->attr('content')
-        );
-
-        // @see services.yaml:when@test:host
-        $this->assertEquals(
-            'https://host.example/uploads/post/og-image.webp',
-            $crawler->filter('meta[property="og:image"]')->attr('content')
-        );
+        $this->assertCount(0, $crawler->filter('.case-item__more'));
+        $this->assertSame('My case | Artem Burykin', $crawler->filter('title')->text());
+        $this->assertSame('case <b>text</b>', $crawler->filter('meta[name="description"]')->attr('content'));
     }
 }

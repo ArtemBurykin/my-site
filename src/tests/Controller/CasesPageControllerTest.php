@@ -41,6 +41,8 @@ class CasesPageControllerTest extends WebTestCase
 
         foreach ($cases as [$description, $date, $tags]) {
             $case = (new CaseItem())
+                ->setTitle('Title of '.$description)
+                ->setSlug(str_replace(' ', '-', $description))
                 ->setDescription($description)
                 ->setDate(new DateTimeImmutable($date));
             foreach ($tags as $tag) {
@@ -63,6 +65,8 @@ class CasesPageControllerTest extends WebTestCase
         /* @see services.yaml::when@test::postsPerPage */
         $this->assertSame(['case 5', 'case 4'], $this->getDescriptions($crawler));
         $this->assertSame('01.05.2024', $crawler->filter('.case-item__date')->first()->text());
+        $this->assertSame('Title of case 5', $crawler->filter('.case-item__title')->first()->text());
+        $this->assertSame('/cases/case-5', $crawler->filter('.case-item__more')->first()->attr('href'));
         $this->assertSame('1 from 3', $crawler->filter('.pagination__count')->text());
         $this->assertSame(['JS', 'PHP'], $crawler->filter('.case-filter__tag')->each(fn (Crawler $n) => $n->text()));
     }
